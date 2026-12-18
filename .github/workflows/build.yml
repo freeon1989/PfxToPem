@@ -1,0 +1,46 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile PfxToPem.cs with .NET Framework csc
+        shell: pwsh
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          if (-not (Test-Path $csc)) { throw "csc.exe not found: $csc" }
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          & $csc /nologo /target:winexe /optimize+ /out:out\PfxToPem.exe `
+            /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Security.dll `
+            PfxToPem.cs
+          if ($LASTEXITCODE -ne 0) { throw "csc failed with exit code $LASTEXITCODE" }
+          Get-Item out\PfxToPem.exe | Format-List Name, Length
+
+      - name: Verify assembly
+        shell: pwsh
+        run: |
+          $bytes = [IO.File]::ReadAllBytes('out\PfxToPem.exe')
+          $asm = [Reflection.Assembly]::Load($bytes)
+          $asm.GetName().Name
+          $hash = (Get-FileHash out\PfxToPem.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  PfxToPem.exe" | Set-Content -NoNewline -Encoding ascii out\PfxToPem.exe.sha256
+          Add-Content -NoNewline -Encoding ascii out\PfxToPem.exe.sha256 "`n"
+          Get-Content out\PfxToPem.exe.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PfxToPem
+          path: |
+            out/PfxToPem.exe
+            out/PfxToPem.exe.sha256
