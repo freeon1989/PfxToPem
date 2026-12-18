@@ -1,4 +1,4 @@
-# PfxToPem
+<h1><img src="assets/icon_preview.png" alt="PfxToPem" width="96" height="96"> PfxToPem</h1>
 
 [Русский](#русский) · [English](#english)
 
@@ -37,6 +37,8 @@
 
 Окно 1.2 — тёмная неоновая тема: фон `#0B0E14`, поля `#111622`, акценты янтарь `#F59E0B` / `#FFB020` и циан `#22D3EE`. Справа рисуется встроенный портрет героини (`assets/heroine_bg.jpg`, ресурс `PfxPem.heroine_bg.jpg`); к панели управления он уходит мягким градиентом, чтобы подписи, поля, список режимов, журнал и кнопки оставались контрастными. Значок программы — `assets/PfxToPem.ico` (16, 24, 32, 48, 64, 128 и 256 px), он же стоит в заголовке окна. На Windows 10/11 заголовок переключается в тёмный цвет через `DwmSetWindowAttribute` и `DWMWA_USE_IMMERSIVE_DARK_MODE`; если атрибут недоступен, остаётся системный заголовок, а клиентская область всё равно тёмная. Восемь режимов экспорта и проверки TLS не изменились.
 
+<img src="assets/heroine_bg.jpg" alt="Героиня на тёмном неоновом фоне окна PfxToPem" width="220">
+
 ### Требования
 
 - Windows 10/11
@@ -44,7 +46,7 @@
 
 ### Как пользоваться
 
-1. Скачайте `PfxToPem.exe` из [релиза v1.0.0](https://github.com/freeon1989/PfxToPem/releases/tag/v1.0.0) и запустите его.
+1. Скачайте `PfxToPem.exe` из [последнего релиза](https://github.com/freeon1989/PfxToPem/releases/latest) и запустите его.
 2. Выберите PFX/P12 и введите пароль контейнера.
 3. Оставьте режим по умолчанию «TLS: сертификат + RSA-ключ (PKCS#1, 2048+ бит)» или выберите другой.
 4. Нажмите «Конвертировать», подтвердите экспорт ключа (если он входит в режим) и сохраните PEM.
@@ -139,6 +141,8 @@ Eight export modes:
 
 Version 1.2 is a dark neon window: background `#0B0E14`, fields `#111622`, amber accents `#F59E0B` / `#FFB020`, and cyan `#22D3EE`. The heroine artwork is embedded (`assets/heroine_bg.jpg`, resource `PfxPem.heroine_bg.jpg`) and painted on the right, with a soft gradient toward the controls so labels, inputs, the mode list, the status log, and buttons stay readable. The program icon is `assets/PfxToPem.ico` at 16, 24, 32, 48, 64, 128, and 256 pixels, and the same icon is shown on the window. On Windows 10/11 the title bar is darkened with `DwmSetWindowAttribute` and `DWMWA_USE_IMMERSIVE_DARK_MODE`. If that attribute is unavailable, the system title bar is left as-is and the client area is still dark. The eight export modes and the TLS checks are unchanged.
 
+<img src="assets/heroine_bg.jpg" alt="Heroine artwork on the dark neon PfxToPem window background" width="220">
+
 ### Requirements
 
 - Windows 10/11
@@ -146,7 +150,7 @@ Version 1.2 is a dark neon window: background `#0B0E14`, fields `#111622`, amber
 
 ### Usage
 
-1. Download `PfxToPem.exe` from the [v1.0.0 release](https://github.com/freeon1989/PfxToPem/releases/tag/v1.0.0) and run it.
+1. Download `PfxToPem.exe` from the [latest release](https://github.com/freeon1989/PfxToPem/releases/latest) and run it.
 2. Select a PFX/P12 file and enter the container password.
 3. Keep the default mode “TLS: сертификат + RSA-ключ (PKCS#1, 2048+ бит)” or choose another one.
 4. Click “Конвертировать” (Convert), confirm the key export if the mode includes the key, and save the PEM.
