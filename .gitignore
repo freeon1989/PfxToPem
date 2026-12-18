@@ -1,0 +1,33 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+*.exe
+*.dll
+*.pdb
+*.mdb
+*.ilk
+*.obj
+*.cache
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Certificates and keys — never commit
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
