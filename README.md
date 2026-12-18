@@ -37,6 +37,11 @@
 
 Окно 1.2 — тёмная неоновая тема: фон `#0B0E14`, поля `#111622`, акценты янтарь `#F59E0B` / `#FFB020` и циан `#22D3EE`. Справа рисуется встроенный портрет героини (`assets/heroine_bg.jpg`, ресурс `PfxPem.heroine_bg.jpg`); к панели управления он уходит мягким градиентом, чтобы подписи, поля, список режимов, журнал и кнопки оставались контрастными. Значок программы — `assets/PfxToPem.ico` (16, 24, 32, 48, 64, 128 и 256 px), он же стоит в заголовке окна. На Windows 10/11 заголовок переключается в тёмный цвет через `DwmSetWindowAttribute` и `DWMWA_USE_IMMERSIVE_DARK_MODE`; если атрибут недоступен, остаётся системный заголовок, а клиентская область всё равно тёмная. Восемь режимов экспорта и проверки TLS не изменились.
 
+<p align="center">
+  <img src="assets/screenshot.png" alt="Главное окно PfxToPem: выбор PFX-контейнера, пароль, режим экспорта, журнал и кнопка «Конвертировать», справа — героиня" width="900">
+  <br><sub>Главное окно PfxToPem 1.2</sub>
+</p>
+
 <img src="assets/heroine_bg.jpg" alt="Героиня на тёмном неоновом фоне окна PfxToPem" width="220">
 
 ### Требования
@@ -140,6 +145,11 @@ Eight export modes:
 ### Interface
 
 Version 1.2 is a dark neon window: background `#0B0E14`, fields `#111622`, amber accents `#F59E0B` / `#FFB020`, and cyan `#22D3EE`. The heroine artwork is embedded (`assets/heroine_bg.jpg`, resource `PfxPem.heroine_bg.jpg`) and painted on the right, with a soft gradient toward the controls so labels, inputs, the mode list, the status log, and buttons stay readable. The program icon is `assets/PfxToPem.ico` at 16, 24, 32, 48, 64, 128, and 256 pixels, and the same icon is shown on the window. On Windows 10/11 the title bar is darkened with `DwmSetWindowAttribute` and `DWMWA_USE_IMMERSIVE_DARK_MODE`. If that attribute is unavailable, the system title bar is left as-is and the client area is still dark. The eight export modes and the TLS checks are unchanged.
+
+<p align="center">
+  <img src="assets/screenshot.png" alt="PfxToPem main window: PFX container picker, password, export mode, log, and the Convert button, with the heroine on the right" width="900">
+  <br><sub>PfxToPem 1.2 main window</sub>
+</p>
 
 <img src="assets/heroine_bg.jpg" alt="Heroine artwork on the dark neon PfxToPem window background" width="220">
 
