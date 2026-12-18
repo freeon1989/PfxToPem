@@ -1,4 +1,4 @@
-# PfxToPem
+<h1><img src="assets/icon_preview.png" alt="PfxToPem" width="96" height="96"> PfxToPem</h1>
 
 [Русский](#русский) · [English](#english)
 
@@ -8,7 +8,7 @@
 
 **PfxToPem** — небольшая портативная утилита для Windows с графическим интерфейсом. Конвертирует контейнеры PKCS#12 (`.pfx` / `.p12`) в текстовый формат PEM: сертификат, цепочку CA и приватный ключ. Работает локально, без установки, OpenSSL, Python и интернета.
 
-Версия утилиты в архиве и в заголовке окна — 1.1 (TLS). Первый публичный релиз на GitHub — `v1.0.0`.
+Версия утилиты — 1.2 (сборка `1.2.0.0` в свойствах файла и в заголовке окна). Первый публичный релиз на GitHub — `v1.0.0`.
 
 ### Возможности
 
@@ -25,13 +25,19 @@
 | 7 | TLS: сертификат + цепочка + RSA-ключ (PKCS#1) | То же плюс промежуточные CA; самоподписанный корневой CA не добавляется |
 | 8 | TLS: сертификат + RSA-ключ (PKCS#8, 2048+ бит) | Сертификат и ключ `BEGIN PRIVATE KEY` |
 
-- Файл выбирается кнопкой «Обзор…» или перетаскиванием в поле.
+- Файл выбирается кнопкой «Обзор…» или перетаскиванием в окно.
 - Пароль контейнера скрыт, его можно показать флажком «Показать».
 - Результат — один PEM-файл в UTF-8 без BOM, с переводами строк LF и строками Base64 по 64 символа.
 - В TLS-режимах проверяются наличие приватного ключа, длина RSA не менее 2048 бит и криптографическое соответствие ключа сертификату (подпись и проверка SHA-256).
 - Перед сохранением незашифрованного ключа программа просит подтверждение.
 - Импортированные ключи не сохраняются в хранилище Windows (используется ephemeral key set).
 - Исходный PFX перезаписать нельзя.
+
+### Интерфейс
+
+Окно 1.2 — тёмная неоновая тема: фон `#0B0E14`, поля `#111622`, акценты янтарь `#F59E0B` / `#FFB020` и циан `#22D3EE`. Справа рисуется встроенный портрет героини (`assets/heroine_bg.jpg`, ресурс `PfxPem.heroine_bg.jpg`); к панели управления он уходит мягким градиентом, чтобы подписи, поля, список режимов, журнал и кнопки оставались контрастными. Значок программы — `assets/PfxToPem.ico` (16, 24, 32, 48, 64, 128 и 256 px), он же стоит в заголовке окна. На Windows 10/11 заголовок переключается в тёмный цвет через `DwmSetWindowAttribute` и `DWMWA_USE_IMMERSIVE_DARK_MODE`; если атрибут недоступен, остаётся системный заголовок, а клиентская область всё равно тёмная. Восемь режимов экспорта и проверки TLS не изменились.
+
+<img src="assets/heroine_bg.jpg" alt="Героиня на тёмном неоновом фоне окна PfxToPem" width="220">
 
 ### Требования
 
@@ -40,7 +46,7 @@
 
 ### Как пользоваться
 
-1. Скачайте `PfxToPem.exe` из [релиза v1.0.0](https://github.com/freeon1989/PfxToPem/releases/tag/v1.0.0) и запустите его.
+1. Скачайте `PfxToPem.exe` из [последнего релиза](https://github.com/freeon1989/PfxToPem/releases/latest) и запустите его.
 2. Выберите PFX/P12 и введите пароль контейнера.
 3. Оставьте режим по умолчанию «TLS: сертификат + RSA-ключ (PKCS#1, 2048+ бит)» или выберите другой.
 4. Нажмите «Конвертировать», подтвердите экспорт ключа (если он входит в режим) и сохраните PEM.
@@ -80,10 +86,10 @@ sha256sum -c PfxToPem.exe.sha256
 
 ### Сборка из исходника
 
-Компилятор `csc.exe` входит в .NET Framework, отдельно ничего ставить не нужно. В командной строке из папки с `PfxToPem.cs`:
+Компилятор `csc.exe` входит в .NET Framework, отдельно ничего ставить не нужно. Команда ниже запускается из корня репозитория (рядом должны лежать `PfxToPem.cs` и каталог `assets`):
 
 ```bat
-%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /optimize+ /out:PfxToPem.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Security.dll PfxToPem.cs
+%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /optimize+ /out:PfxToPem.exe /win32icon:assets\PfxToPem.ico /resource:assets\heroine_bg.jpg,PfxPem.heroine_bg.jpg /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Security.dll PfxToPem.cs
 ```
 
 Тот же исходник собирается в GitHub Actions на `windows-latest` (см. [`.github/workflows/build.yml`](.github/workflows/build.yml)).
@@ -106,7 +112,7 @@ sha256sum -c PfxToPem.exe.sha256
 
 **PfxToPem** is a small portable Windows GUI utility that converts PKCS#12 containers (`.pfx` / `.p12`) to PEM: the certificate, the CA chain, and the private key. It runs locally and needs no installation, OpenSSL, Python, or internet access.
 
-The utility version in the archive and in the window title is 1.1 (TLS). The first public GitHub release is `v1.0.0`.
+The utility version is 1.2 (assembly and file version `1.2.0.0`, also shown in the window title). The first public GitHub release is `v1.0.0`.
 
 ### Features
 
@@ -123,13 +129,19 @@ Eight export modes:
 | 7 | TLS: certificate + chain + RSA key (PKCS#1) | Same, plus intermediate CAs; a self-signed root CA is omitted |
 | 8 | TLS: certificate + RSA key (PKCS#8, 2048+ bits) | Certificate and `BEGIN PRIVATE KEY` |
 
-- Pick the file with “Обзор…” (Browse) or drag it onto the input field.
+- Pick the file with “Обзор…” (Browse) or drag it onto the window.
 - The container password is masked and can be revealed with “Показать” (Show).
 - Output is a single PEM file: UTF-8 without BOM, LF line endings, Base64 wrapped at 64 characters.
 - TLS modes check that a private key is present, that the RSA key is at least 2048 bits, and that the key matches the certificate (SHA-256 sign and verify).
 - Saving an unencrypted private key requires confirmation.
 - Imported private keys are not persisted to a Windows certificate store (ephemeral key set).
 - The source PFX cannot be overwritten by the output file.
+
+### Interface
+
+Version 1.2 is a dark neon window: background `#0B0E14`, fields `#111622`, amber accents `#F59E0B` / `#FFB020`, and cyan `#22D3EE`. The heroine artwork is embedded (`assets/heroine_bg.jpg`, resource `PfxPem.heroine_bg.jpg`) and painted on the right, with a soft gradient toward the controls so labels, inputs, the mode list, the status log, and buttons stay readable. The program icon is `assets/PfxToPem.ico` at 16, 24, 32, 48, 64, 128, and 256 pixels, and the same icon is shown on the window. On Windows 10/11 the title bar is darkened with `DwmSetWindowAttribute` and `DWMWA_USE_IMMERSIVE_DARK_MODE`. If that attribute is unavailable, the system title bar is left as-is and the client area is still dark. The eight export modes and the TLS checks are unchanged.
+
+<img src="assets/heroine_bg.jpg" alt="Heroine artwork on the dark neon PfxToPem window background" width="220">
 
 ### Requirements
 
@@ -138,7 +150,7 @@ Eight export modes:
 
 ### Usage
 
-1. Download `PfxToPem.exe` from the [v1.0.0 release](https://github.com/freeon1989/PfxToPem/releases/tag/v1.0.0) and run it.
+1. Download `PfxToPem.exe` from the [latest release](https://github.com/freeon1989/PfxToPem/releases/latest) and run it.
 2. Select a PFX/P12 file and enter the container password.
 3. Keep the default mode “TLS: сертификат + RSA-ключ (PKCS#1, 2048+ бит)” or choose another one.
 4. Click “Конвертировать” (Convert), confirm the key export if the mode includes the key, and save the PEM.
@@ -178,10 +190,10 @@ The hash of the downloaded file must match the value in `PfxToPem.exe.sha256`.
 
 ### Build from source
 
-`csc.exe` ships with .NET Framework. From the folder that contains `PfxToPem.cs`:
+`csc.exe` ships with .NET Framework. Run this from the repository root, with `PfxToPem.cs` and the `assets` folder in place:
 
 ```bat
-%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /optimize+ /out:PfxToPem.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Security.dll PfxToPem.cs
+%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /optimize+ /out:PfxToPem.exe /win32icon:assets\PfxToPem.ico /resource:assets\heroine_bg.jpg,PfxPem.heroine_bg.jpg /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Security.dll PfxToPem.cs
 ```
 
 The same source is built by GitHub Actions on `windows-latest` (see [`.github/workflows/build.yml`](.github/workflows/build.yml)).

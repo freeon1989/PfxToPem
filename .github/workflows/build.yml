@@ -20,8 +20,12 @@ jobs:
         run: |
           $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
           if (-not (Test-Path $csc)) { throw "csc.exe not found: $csc" }
+          if (-not (Test-Path 'assets\PfxToPem.ico')) { throw 'assets\PfxToPem.ico is missing' }
+          if (-not (Test-Path 'assets\heroine_bg.jpg')) { throw 'assets\heroine_bg.jpg is missing' }
           New-Item -ItemType Directory -Force -Path out | Out-Null
           & $csc /nologo /target:winexe /optimize+ /out:out\PfxToPem.exe `
+            /win32icon:assets\PfxToPem.ico `
+            /resource:assets\heroine_bg.jpg,PfxPem.heroine_bg.jpg `
             /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Security.dll `
             PfxToPem.cs
           if ($LASTEXITCODE -ne 0) { throw "csc failed with exit code $LASTEXITCODE" }
@@ -32,7 +36,50 @@ jobs:
         run: |
           $bytes = [IO.File]::ReadAllBytes('out\PfxToPem.exe')
           $asm = [Reflection.Assembly]::Load($bytes)
-          $asm.GetName().Name
+          $name = $asm.GetName()
+          $name.Name
+          if ($name.Version -ne [Version]'1.2.0.0') { throw "unexpected AssemblyVersion: $($name.Version)" }
+          $fileVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path 'out\PfxToPem.exe').Path).FileVersion
+          if ($fileVersion -notlike '1.2.0*') { throw "unexpected FileVersion: $fileVersion" }
+          $resourceName = 'PfxPem.heroine_bg.jpg'
+          $stream = $asm.GetManifestResourceStream($resourceName)
+          if ($null -eq $stream) {
+            $have = ($asm.GetManifestResourceNames() -join ', ')
+            throw "missing embedded resource $resourceName (have: $have)"
+          }
+          if ($stream.Length -lt 80000 -or $stream.Length -gt 150000) {
+            throw "heroine resource is $($stream.Length) bytes; expected about 80-150 KB"
+          }
+          Add-Type -AssemblyName System.Drawing
+          $image = [System.Drawing.Image]::FromStream($stream)
+          try {
+            if ($image.Width -lt 500 -or $image.Height -lt 1000) {
+              throw "heroine image is $($image.Width)x$($image.Height)"
+            }
+          } finally {
+            $image.Dispose()
+            $stream.Dispose()
+          }
+          $icon = [System.Drawing.Icon]::ExtractAssociatedIcon((Resolve-Path 'out\PfxToPem.exe').Path)
+          if ($null -eq $icon) { throw 'ExtractAssociatedIcon returned null' }
+          $bitmap = $icon.ToBitmap()
+          try {
+            $amber = $false
+            foreach ($y in 0..($bitmap.Height - 1)) {
+              foreach ($x in 0..($bitmap.Width - 1)) {
+                $c = $bitmap.GetPixel($x, $y)
+                if ($c.A -gt 160 -and $c.R -gt 140 -and $c.G -gt 40 -and $c.R -gt ($c.B + 30)) {
+                  $amber = $true
+                  break
+                }
+              }
+              if ($amber) { break }
+            }
+            if (-not $amber) { throw "embedded icon does not match the amber visor artwork ($($bitmap.Width)x$($bitmap.Height))" }
+          } finally {
+            $bitmap.Dispose()
+            $icon.Dispose()
+          }
           $hash = (Get-FileHash out\PfxToPem.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  PfxToPem.exe" | Set-Content -NoNewline -Encoding ascii out\PfxToPem.exe.sha256
           Add-Content -NoNewline -Encoding ascii out\PfxToPem.exe.sha256 "`n"
